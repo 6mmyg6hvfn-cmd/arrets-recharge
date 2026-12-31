@@ -92,4 +92,5 @@ def main():
     for a in aires:
         r = res.get(a["id"])
         print(f'{a["nom"]:32}', "AUCUNE BORNE TROUVEE" if not r else " | ".join(f'{o["op"]} {o["libres"]}/{o["total"]} (état connu : {o["connus"]})' for o in r["ops"]))
-main()
+if __name__ == "__main__":
+    main()
