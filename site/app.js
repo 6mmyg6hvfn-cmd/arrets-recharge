@@ -151,9 +151,9 @@ function gps(){
 const DEP={'la fouillouse':[45.503,4.315],lyon:[45.76,4.835],beaune:[47.02,4.84],dijon:[47.32,5.04],langres:[47.86,5.33],troyes:[48.3,4.07],reims:[49.25,4.03],toul:[48.68,5.89],verdun:[49.16,5.38],mouzon:[49.607,5.076]};
 function depart(){const p=DEP[S.depart.toLowerCase()];if(p){R={};routesPos=null;place(p,`Départ simulé : ${S.depart}.`)}else{R={};routesPos=null;pos=null;posDe='';gps();render()}}
 function reglages(){
-  $('d').innerHTML=`<h2>Réglages</h2><label class="champ" for="cle">Clé Google Maps<input id="cle" type="password" autocomplete="off" spellcheck="false" value="${esc(S.cle)}"></label><p class="soft">Elle reste sur cet iPhone et n’est jamais envoyée sur GitHub.</p>
+  $('d').innerHTML=`<h2 tabindex="-1" autofocus style="outline:0">Réglages</h2><label class="champ" for="dep">Point de départ<select id="dep"><option value="">Ma position réelle</option>${Object.keys(DEP).map(x=>{const n=x[0].toUpperCase()+x.slice(1);return`<option value="${n}" ${S.depart===n?'selected':''}>Simuler : ${n}</option>`}).join('')}</select></label>
   <label class="champ" for="plein">Autonomie après une recharge (km)<input id="plein" type="number" inputmode="numeric" min="50" max="600" value="${S.plein}"></label>
-  <label class="champ" for="dep">Simuler un départ<input id="dep" list="deps" value="${esc(S.depart)}" placeholder="Vide : ma position"><datalist id="deps">${Object.keys(DEP).map(x=>`<option value="${x[0].toUpperCase()+x.slice(1)}">`).join('')}</datalist></label>
+  <label class="champ" for="cle">Clé Google Maps (facultatif)<input id="cle" type="password" autocomplete="off" spellcheck="false" value="${esc(S.cle)}"></label><p class="soft">Sans clé, l’app marche mais n’affiche ni le trafic ni les avis. La clé reste sur cet iPhone.</p>
   <div class="chips"><button data-save="1">Enregistrer</button><button data-close="1">Fermer</button></div>`;
   if(!$('dlg').open)$('dlg').showModal()
 }
@@ -166,7 +166,7 @@ document.addEventListener('click',e=>{
   else if(D.gps)return gps();else if(D.food)S.food=D.food;else if(D.it)S.it=D.it;
   else if(D.say){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(said);u.lang='fr-FR';speechSynthesis.speak(u)}catch(_){}return}
   else if(D.rep){const r=S.rep[cur]||(S.rep[cur]={});r[D.rep]?delete r[D.rep]:r[D.rep]=Date.now();render();return ouvrir(cur)}
-  else if(D.save){const c=$('cle').value.trim(),neuf=c!==S.cle,d=$('dep').value.trim();if(d&&!DEP[d.toLowerCase()]){$('dep').setCustomValidity('Choisis une ville de la liste');$('dep').reportValidity();$('dep').oninput=()=>$('dep').setCustomValidity('');return}
+  else if(D.save){const c=$('cle').value.trim(),neuf=c!==S.cle,d=$('dep').value;
     S.cle=c;S.plein=Math.min(600,Math.max(50,+$('plein').value||320));const bouge=d!==S.depart;S.depart=d;garder();$('dlg').close();if(neuf&&window.google)return location.reload();if(bouge)depart();trafic(true)}
   else if(b.id==='regl')return reglages();
   else if(b.id==='sens'){S.sens=S.sens==='nord'?'sud':'nord';S.go=null;R={};routesPos=null;trafic(true)}

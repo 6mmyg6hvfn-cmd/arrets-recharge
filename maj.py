@@ -44,7 +44,9 @@ def statique(aires):
         if p > 1000: p /= 1000
         if p < 50 or (l.get("prise_type_combo_ccs") or "").strip().lower() not in ("true", "1", "vrai"): continue
         champs = [norm(l.get(c)) for c in ("nom_station", "adresse_station", "nom_enseigne")]
-        for i, m, sauf, dep in regles:
+        if re.search(r"camions|trucks|relais les crayeres", champs[0]): continue  # poids lourds, ou hors de l'aire
+        # le nom de la station prime sur son adresse, parfois celle de l'aire d'en face
+        for i, m, sauf, dep in sorted(regles, key=lambda g: not g[1].search(champs[0])):
             if not any(m.search(c) for c in champs) or (sauf and sauf.search(champs[0])): continue
             ll = point(l)
             # couloir du trajet uniquement : évite les homonymes ailleurs en France
@@ -77,6 +79,12 @@ def main():
     res = {}
     for a, pdc in st.items():
         if not pdc: continue
+        # même borne publiée deux fois sous deux identifiants : on garde celle dont l'état est connu
+        vus = {}
+        for i in sorted(pdc, key=lambda i: (i in dyn, i)):
+            fin = re.search(r"\d{7,}$", i)
+            vus[(pdc[i][0], fin.group()) if fin else i] = i
+        pdc = {i: pdc[i] for i in vus.values()}
         ops = {}
         for i, (op, kw, la, lo) in pdc.items():
             o = ops.setdefault(op, dict(op=op, kw=0, total=0, connus=0, libres=0, hs=0, maj=0, ids=[]))

@@ -14,7 +14,8 @@ button{min-height:48px;cursor:pointer;border-radius:10px;border:2px solid var(--
 :focus-visible{outline:3px solid #ff7a3c;outline-offset:2px}
 .w{max-width:1160px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:10px}.bar button{flex:1 1 auto}
-.champ{display:block;margin:14px 0}.champ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:none;margin-top:6px}
+.champ{display:block;margin:14px 0}.champ select{width:100%;min-height:48px;font:inherit;color:inherit;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);margin-top:6px}
+.champ input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:none;margin-top:6px}
 .bad{color:var(--bad);font-weight:600}.soft{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -97,4 +98,4 @@ dialog::backdrop{background:#000a}
 </style>
 <dialog id="dlg" aria-label="Détail de l'arrêt"><div id="d"></div></dialog>
 
-<script src="app.js"></script></body></html>
+<script src="app.js?v=2"></script></body></html>
